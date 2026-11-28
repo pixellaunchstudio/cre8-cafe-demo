@@ -1,0 +1,2583 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cre8 Cafe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap">
+
+<style>
+/* ─── Design tokens ─────────────────────────────────────────────────────────
+   Layout: Full-bleed editorial — wide gutters, asymmetric columns, slow pace
+   ─────────────────────────────────────────────────────────────────────────── */
+:root {
+  /* Color */
+  --espresso:   #2C1810;
+  --dark-roast: #1A0F0A;
+  --coffee:     #6B3A2A;
+  --caramel:    #C8865A;
+  --cream:      #F5EFE6;
+  --parchment:  #EDE4D6;
+  --warm-white: #FAF7F3;
+  --fog:        #D4C9BC;
+  --smoke:      #9A8E84;
+
+  /* Semantic */
+  --bg:         var(--warm-white);
+  --fg:         var(--espresso);
+  --surface:    var(--cream);
+  --muted:      var(--smoke);
+  --accent:     var(--caramel);
+  --border:     rgba(44,24,16,0.12);
+
+  /* Type */
+  --serif:      'Cormorant Garamond', Georgia, serif;
+  --sans:       'DM Sans', system-ui, sans-serif;
+  --mono:       'DM Mono', monospace;
+
+  /* Spacing */
+  --max-w:      1200px;
+  --gutter:     clamp(1.25rem, 4vw, 3rem);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        var(--dark-roast);
+    --fg:        var(--cream);
+    --surface:   #2A1812;
+    --muted:     #7A6E66;
+    --accent:    var(--caramel);
+    --border:    rgba(245,239,230,0.1);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:        var(--dark-roast);
+  --fg:        var(--cream);
+  --surface:   #2A1812;
+  --muted:     #7A6E66;
+  --accent:    var(--caramel);
+  --border:    rgba(245,239,230,0.1);
+  color-scheme: dark;
+}
+
+/* ─── Reset & Base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+  overflow-x: hidden;
+  padding-left: max(0px, env(safe-area-inset-left, 0px));
+  padding-right: max(0px, env(safe-area-inset-right, 0px));
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ─── Utilities ─────────────────────────────────────────────────────────────── */
+.inner {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+/* ─── Scroll animations ─────────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-left.visible { opacity: 1; transform: none; }
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-right.visible { opacity: 1; transform: none; }
+
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+.stagger-5 { transition-delay: 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-left, .reveal-right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ─── NAV ───────────────────────────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0; right: 0;
+  z-index: 100;
+  transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+  padding-block: 1.25rem;
+}
+.nav.scrolled {
+  background: rgba(26, 15, 10, 0.88);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.06);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 99;
+  background: var(--dark-roast);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px));
+}
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--cream);
+  letter-spacing: 0.04em;
+}
+.nav-logo span { color: var(--caramel); }
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+}
+.nav-links a {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245,239,230,0.75);
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1px;
+  background: var(--caramel);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--cream); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dark-roast) !important;
+  background: var(--caramel);
+  padding: 0.6rem 1.4rem;
+  border-radius: 0;
+  transition: background 0.25s, transform 0.2s !important;
+}
+.nav-cta:hover { background: var(--cream); transform: translateY(-1px) !important; }
+.nav-cta::after { display: none !important; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--cream);
+  transition: transform 0.3s, opacity 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 98;
+    background: var(--dark-roast);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--caramel); }
+}
+
+/* ─── HERO ──────────────────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--dark-roast);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* SVG coffee scene canvas */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(26,15,10,0.95) 0%, rgba(26,15,10,0.6) 55%, rgba(26,15,10,0.2) 100%),
+    linear-gradient(to top, rgba(26,15,10,0.9) 0%, transparent 50%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-block-end: clamp(4rem, 8vh, 7rem);
+}
+
+.hero-inner {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: flex-end;
+}
+
+.hero-text { max-width: 580px; }
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--caramel);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.3s forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  background: var(--caramel);
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(3.2rem, 7vw, 6.5rem);
+  font-weight: 300;
+  line-height: 1.0;
+  color: var(--cream);
+  letter-spacing: -0.01em;
+  margin-bottom: 1.75rem;
+  opacity: 0;
+  animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.5s forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--caramel);
+}
+
+.hero-desc {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 300;
+  color: rgba(245,239,230,0.7);
+  max-width: 400px;
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.7s forwards;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  opacity: 0;
+  animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.9s forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dark-roast);
+  background: var(--caramel);
+  padding: 1rem 2rem;
+  transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+}
+.btn-primary:hover {
+  background: var(--cream);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200,134,90,0.35);
+}
+.btn-primary svg { width: 14px; height: 14px; transition: transform 0.2s; }
+.btn-primary:hover svg { transform: translateX(3px); }
+
+.btn-ghost {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245,239,230,0.65);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 0.2s;
+  border-bottom: 1px solid rgba(245,239,230,0.2);
+  padding-bottom: 2px;
+}
+.btn-ghost:hover { color: var(--cream); border-bottom-color: var(--cream); }
+
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.5rem;
+  opacity: 0;
+  animation: fadeIn 1.2s ease 1.2s forwards;
+}
+
+.hero-stat-card {
+  background: rgba(245,239,230,0.07);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(245,239,230,0.1);
+  padding: 1.25rem 1.75rem;
+  min-width: 200px;
+}
+.hero-stat-num {
+  font-family: var(--serif);
+  font-size: 2.4rem;
+  font-weight: 400;
+  color: var(--caramel);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+.hero-stat-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(245,239,230,0.5);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  opacity: 0;
+  animation: fadeIn 1s ease 1.5s forwards;
+}
+.hero-scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--caramel), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+.hero-scroll-label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245,239,230,0.4);
+  writing-mode: vertical-rl;
+}
+
+@media (max-width: 768px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 0; }
+  .hero-side { display: none; }
+  .hero-title { font-size: clamp(2.8rem, 11vw, 4rem); }
+  .hero-scroll { display: none; }
+}
+
+/* ─── FEATURED DRINKS ────────────────────────────────────────────────────────── */
+.featured {
+  background: var(--bg);
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.5vw, 3.8rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.section-title em { font-style: italic; color: var(--accent); }
+.section-link {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  transition: gap 0.2s;
+}
+.section-link:hover { gap: 0.9rem; }
+
+.drinks-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5px;
+}
+
+.drink-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--surface);
+}
+.drink-card:first-child { grid-row: span 2; }
+
+.drink-visual {
+  width: 100%;
+  aspect-ratio: 3/4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+.drink-card:first-child .drink-visual { aspect-ratio: 3/5; }
+
+.drink-canvas {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.drink-card:hover .drink-canvas { transform: scale(1.05); }
+
+.drink-info {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+.drink-name {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.01em;
+}
+.drink-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.drink-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26,15,10,0.85) 0%, transparent 60%);
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.drink-card:hover .drink-overlay { opacity: 1; }
+.drink-overlay-text {
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 300;
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .drinks-grid { grid-template-columns: repeat(2, 1fr); }
+  .drink-card:first-child { grid-row: span 1; }
+  .drink-card:first-child .drink-visual { aspect-ratio: 3/4; }
+}
+@media (max-width: 540px) {
+  .drinks-grid { grid-template-columns: 1fr 1fr; gap: 1px; }
+  .section-header { flex-direction: column; align-items: flex-start; }
+  .drink-info { padding: 0.9rem 1rem 1.1rem; }
+  .drink-name { font-size: 1.05rem; }
+}
+
+/* ─── MENU ──────────────────────────────────────────────────────────────────── */
+.menu {
+  background: var(--espresso);
+  padding-block: clamp(5rem, 10vw, 9rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-bg-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: radial-gradient(circle, var(--cream) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+.menu .section-title,
+.menu .eyebrow { color: var(--cream); }
+.menu .section-title em { color: var(--caramel); }
+
+.menu-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.menu-category-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--caramel);
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(245,239,230,0.1);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.menu-category-label::before {
+  content: '';
+  display: block;
+  width: 1.5rem;
+  height: 1px;
+  background: var(--caramel);
+}
+
+.menu-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid rgba(245,239,230,0.07);
+  transition: padding-left 0.3s ease;
+}
+.menu-item:hover { padding-left: 0.5rem; }
+.menu-item:last-child { border-bottom: none; }
+
+.menu-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--caramel);
+  margin-top: 0.55rem;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+.menu-item:hover .menu-dot { opacity: 1; }
+
+.menu-item-name {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--cream);
+  line-height: 1.3;
+  margin-bottom: 0.25rem;
+}
+.menu-item-desc {
+  font-size: 0.78rem;
+  color: rgba(245,239,230,0.45);
+  line-height: 1.6;
+}
+
+.menu-note {
+  margin-top: 3rem;
+  padding: 1.5rem 2rem;
+  border: 1px solid rgba(245,239,230,0.1);
+  border-left: 3px solid var(--caramel);
+}
+.menu-note p {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-style: italic;
+  color: rgba(245,239,230,0.6);
+  line-height: 1.7;
+}
+
+@media (max-width: 680px) {
+  .menu-cols { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+
+/* ─── ABOUT ─────────────────────────────────────────────────────────────────── */
+.about {
+  background: var(--bg);
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: center;
+}
+
+.about-visual {
+  position: relative;
+}
+.about-main-image {
+  width: 100%;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  position: relative;
+}
+.about-accent-card {
+  position: absolute;
+  bottom: -2rem;
+  right: -2rem;
+  width: 60%;
+  aspect-ratio: 4/3;
+  background: var(--caramel);
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+.about-accent-text {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--dark-roast);
+  line-height: 1.2;
+  position: relative;
+  z-index: 1;
+}
+
+.about-text { }
+.about-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.75rem;
+  text-wrap: balance;
+}
+.about-title em { font-style: italic; color: var(--accent); }
+
+.about-body {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--fg);
+  opacity: 0.75;
+  margin-bottom: 1.5rem;
+}
+
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+.about-tag {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 0.4rem 0.9rem;
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .about-layout { grid-template-columns: 1fr; }
+  .about-accent-card { right: -1rem; bottom: -1rem; }
+  .about-visual { margin-bottom: 3rem; }
+}
+
+/* ─── GALLERY ───────────────────────────────────────────────────────────────── */
+.gallery {
+  background: var(--parchment);
+  padding-block: clamp(5rem, 10vw, 9rem);
+  overflow: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .gallery { background: var(--surface); }
+}
+:root[data-theme="dark"] .gallery { background: var(--surface); }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+  margin-top: 3rem;
+}
+
+.gallery-item {
+  overflow: hidden;
+  position: relative;
+}
+.gallery-item:nth-child(1) { grid-column: 1 / 6; grid-row: 1 / 3; }
+.gallery-item:nth-child(2) { grid-column: 6 / 9; grid-row: 1; }
+.gallery-item:nth-child(3) { grid-column: 9 / 13; grid-row: 1; }
+.gallery-item:nth-child(4) { grid-column: 6 / 10; grid-row: 2; }
+.gallery-item:nth-child(5) { grid-column: 10 / 13; grid-row: 2; }
+.gallery-item:nth-child(6) { grid-column: 1 / 5; grid-row: 3; }
+.gallery-item:nth-child(7) { grid-column: 5 / 9; grid-row: 3; }
+.gallery-item:nth-child(8) { grid-column: 9 / 13; grid-row: 3; }
+
+.gallery-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  transition: transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  display: block;
+}
+.gallery-item:hover .gallery-canvas { transform: scale(1.06); }
+
+@media (max-width: 900px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: none;
+  }
+  .gallery-item { grid-column: auto !important; grid-row: auto !important; }
+  .gallery-canvas { min-height: 220px; }
+}
+@media (max-width: 540px) {
+  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .gallery-canvas { min-height: 160px; }
+}
+
+/* ─── LOCATION ──────────────────────────────────────────────────────────────── */
+.location {
+  background: var(--bg);
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+
+.location-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: start;
+}
+
+.location-map {
+  aspect-ratio: 4/3;
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.location-info { }
+.location-address-block {
+  margin-bottom: 2.5rem;
+}
+.location-address-line {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--fg);
+  margin-bottom: 0.5rem;
+}
+.location-address-sub {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.location-divider {
+  width: 3rem;
+  height: 1px;
+  background: var(--accent);
+  margin-block: 2rem;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.contact-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+.contact-value {
+  font-size: 0.95rem;
+  color: var(--fg);
+  transition: color 0.2s;
+}
+.contact-row a:hover .contact-value { color: var(--accent); }
+
+.fb-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dark-roast);
+  background: var(--accent);
+  padding: 1rem 2rem;
+  transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+}
+.fb-cta:hover {
+  background: var(--espresso);
+  color: var(--cream);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200,134,90,0.3);
+}
+
+@media (max-width: 768px) {
+  .location-layout { grid-template-columns: 1fr; }
+}
+
+/* ─── FOOTER ────────────────────────────────────────────────────────────────── */
+.footer {
+  background: var(--dark-roast);
+  padding-block: 4rem 3rem;
+  border-top: 1px solid rgba(245,239,230,0.08);
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 4rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand-name {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--cream);
+  letter-spacing: 0.04em;
+  margin-bottom: 1rem;
+}
+.footer-brand-name span { color: var(--caramel); }
+.footer-brand-desc {
+  font-size: 0.85rem;
+  color: rgba(245,239,230,0.45);
+  line-height: 1.75;
+  max-width: 280px;
+}
+
+.footer-col-title {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--caramel);
+  margin-bottom: 1.25rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.footer-links a {
+  font-size: 0.85rem;
+  color: rgba(245,239,230,0.5);
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--cream); }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(245,239,230,0.08);
+}
+.footer-copy {
+  font-size: 0.78rem;
+  color: rgba(245,239,230,0.3);
+}
+.footer-disclaimer {
+  font-size: 0.72rem;
+  color: rgba(245,239,230,0.2);
+  max-width: 400px;
+  text-align: right;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .footer-disclaimer { text-align: left; }
+}
+@media (max-width: 480px) {
+  .footer-inner { grid-template-columns: 1fr; }
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(1); opacity: 1; }
+  50% { transform: scaleY(0.6); opacity: 0.4; }
+}
+@keyframes floatSteam {
+  0%, 100% { transform: translateY(0) scaleX(1); opacity: 0.4; }
+  50% { transform: translateY(-18px) scaleX(0.6); opacity: 0; }
+}
+</style>
+
+<!-- ═══════════════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════════════════ -->
+<nav class="nav" id="nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Cre8<span>.</span>Cafe</a>
+    <ul class="nav-links" role="list">
+      <li><a href="#drinks">Drinks</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#location">Visit Us</a></li>
+      <li><a href="https://www.facebook.com/Cre8SalonCainta" target="_blank" rel="noopener" class="nav-cta">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Follow Us
+      </a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <a href="#drinks" class="mobile-link">Drinks</a>
+  <a href="#menu" class="mobile-link">Menu</a>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#gallery" class="mobile-link">Gallery</a>
+  <a href="#location" class="mobile-link">Visit Us</a>
+  <a href="https://www.facebook.com/Cre8SalonCainta" target="_blank" rel="noopener" class="mobile-link">Facebook</a>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════ -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-bg">
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+  </div>
+  <div class="hero-gradient" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="hero-eyebrow">Cainta, Rizal · Specialty Coffee</span>
+        <h1 class="hero-title">Where <em>creativity</em><br>meets craft</h1>
+        <p class="hero-desc">A specialty café tucked inside Cre8 Salon on Ortigas Avenue Extension — your destination for beautifully crafted coffee and a moment of calm.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn-primary">
+            Explore Menu
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#location" class="btn-ghost">Find Us</a>
+        </div>
+      </div>
+
+      <div class="hero-side" aria-hidden="true">
+        <div class="hero-stat-card">
+          <div class="hero-stat-num">114</div>
+          <div class="hero-stat-label">Ortigas Ave Ext</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-num">Cre8</div>
+          <div class="hero-stat-label">Salon & Café, Cainta</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="hero-scroll-line"></div>
+    <span class="hero-scroll-label">Scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     FEATURED DRINKS
+══════════════════════════════════════════════════════════ -->
+<section class="featured" id="drinks">
+  <div class="inner">
+    <div class="section-header reveal">
+      <div>
+        <span class="eyebrow">Signature Creations</span>
+        <h2 class="section-title">Our <em>featured</em><br>drinks</h2>
+      </div>
+      <a href="#menu" class="section-link">
+        Full Menu
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+
+    <div class="drinks-grid">
+      <!-- Spanish Latte — hero card -->
+      <div class="drink-card reveal stagger-1">
+        <div class="drink-visual">
+          <canvas class="drink-canvas" id="drinkSpanish" aria-label="Iced Spanish Latte"></canvas>
+        </div>
+        <div class="drink-info">
+          <div class="drink-name">Iced Spanish Latte</div>
+          <div class="drink-desc">Espresso mellowed with sweetened condensed milk over ice — silky, bold and endlessly refreshing.</div>
+        </div>
+        <div class="drink-overlay"><p class="drink-overlay-text">Our most-loved signature</p></div>
+      </div>
+
+      <!-- Mocha Latte -->
+      <div class="drink-card reveal stagger-2">
+        <div class="drink-visual">
+          <canvas class="drink-canvas" id="drinkMocha" aria-label="Iced Mocha Latte"></canvas>
+        </div>
+        <div class="drink-info">
+          <div class="drink-name">Iced Mocha Latte</div>
+          <div class="drink-desc">Dark chocolate, espresso and milk — rich, balanced, deeply satisfying.</div>
+        </div>
+        <div class="drink-overlay"><p class="drink-overlay-text">Chocolate meets espresso</p></div>
+      </div>
+
+      <!-- Matcha -->
+      <div class="drink-card reveal stagger-3">
+        <div class="drink-visual">
+          <canvas class="drink-canvas" id="drinkMatcha" aria-label="Matcha Drink"></canvas>
+        </div>
+        <div class="drink-info">
+          <div class="drink-name">Matcha Series</div>
+          <div class="drink-desc">Premium ceremonial-grade matcha served hot or over ice — earthy, smooth, serene.</div>
+        </div>
+        <div class="drink-overlay"><p class="drink-overlay-text">Earthy & ceremonial</p></div>
+      </div>
+
+      <!-- Hot Coffee -->
+      <div class="drink-card reveal stagger-4">
+        <div class="drink-visual">
+          <canvas class="drink-canvas" id="drinkHot" aria-label="Hot Coffee"></canvas>
+        </div>
+        <div class="drink-info">
+          <div class="drink-name">Hot Brews</div>
+          <div class="drink-desc">Classic hot coffee crafted with care — from a morning Americano to a velvety flat white.</div>
+        </div>
+        <div class="drink-overlay"><p class="drink-overlay-text">Classic & warming</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     MENU
+══════════════════════════════════════════════════════════ -->
+<section class="menu" id="menu">
+  <div class="menu-bg-pattern" aria-hidden="true"></div>
+  <div class="inner">
+    <div class="reveal">
+      <span class="eyebrow">What We Serve</span>
+      <h2 class="section-title">The <em>menu</em></h2>
+    </div>
+
+    <div class="menu-cols" style="margin-top: 3rem;">
+      <!-- Coffee Column -->
+      <div class="reveal stagger-1">
+        <div class="menu-category-label">Coffee & Espresso</div>
+        <ul>
+          <li class="menu-item">
+            <div class="menu-dot"></div>
+            <div>
+              <div class="menu-item-name">Iced Spanish Latte</div>
+              <div class="menu-item-desc">Espresso, condensed milk, cold milk — served over ice</div>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="menu-dot"></div>
+            <div>
+              <div class="menu-item-name">Iced Mocha Latte</div>
+              <div class="menu-item-desc">Espresso, chocolate, milk — chilled and smooth</div>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="menu-dot"></div>
+            <div>
+              <div class="menu-item-name">Iced Coffee</div>
+              <div class="menu-item-desc">House brewed coffee served cold over ice</div>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="menu-dot"></div>
+            <div>
+              <div class="menu-item-name">Hot Coffee</div>
+              <div class="menu-item-desc">Classic drip or espresso-based, served warm</div>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="menu-dot"></div>
+            <div>
+              <div class="menu-item-name">Americano</div>
+              <div class="menu-item-desc">Espresso and hot water — clean and bold</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Non-Coffee & Snacks -->
+      <div class="reveal stagger-2">
+        <div class="menu-category-label">Matcha & Snacks</div>
+        <ul>
+          <li class="menu-item">
+            <div class="menu-dot"></div>
+            <div>
+              <div class="menu-item-name">Matcha Latte (Iced)</div>
+              <div class="menu-item-desc">Ceremonial matcha, milk — bright, earthy, cool</div>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="menu-dot"></div>
+            <div>
+              <div class="menu-item-name">Matcha Latte (Hot)</div>
+              <div class="menu-item-desc">Whisked matcha with steamed milk — warming and smooth</div>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="menu-dot"></div>
+            <div>
+              <div class="menu-item-name">Matcha Special</div>
+              <div class="menu-item-desc">Seasonal matcha creation — ask your barista</div>
+            </div>
+          </li>
+          <li class="menu-item">
+            <div class="menu-dot"></div>
+            <div>
+              <div class="menu-item-name">Pepperoni Pastry</div>
+              <div class="menu-item-desc">Flaky, golden pastry filled with pepperoni — perfectly pairs with coffee</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="menu-note reveal stagger-3">
+      <p>"Our menu is crafted with care and may change with the seasons. Visit us to discover what's new — we love surprising our guests."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     ABOUT
+══════════════════════════════════════════════════════════ -->
+<section class="about" id="about">
+  <div class="inner">
+    <div class="about-layout">
+      <div class="about-visual reveal-left">
+        <div class="about-main-image">
+          <canvas id="aboutCanvas" style="width:100%;height:100%;display:block;" aria-label="Café interior atmosphere"></canvas>
+        </div>
+        <div class="about-accent-card">
+          <canvas id="aboutAccentCanvas" style="position:absolute;inset:0;width:100%;height:100%;" aria-hidden="true"></canvas>
+          <p class="about-accent-text">A space to create, sip &amp; unwind</p>
+        </div>
+      </div>
+
+      <div class="about-text reveal-right">
+        <span class="eyebrow">Our Story</span>
+        <h2 class="about-title">Born from a love of <em>craft</em></h2>
+        <p class="about-body">Nestled inside Cre8 Salon on Ortigas Avenue Extension in Cainta, Rizal, Cre8 Cafe is a sanctuary where great coffee and creative energy meet. We believe every cup should be an experience — from the first aroma to the last sip.</p>
+        <p class="about-body">Whether you're here for a quick espresso between errands or settling in for an afternoon with your laptop, we've made this space for you. Our drinks are crafted one at a time, with intention and pride.</p>
+        <div class="about-tags">
+          <span class="about-tag">Specialty Coffee</span>
+          <span class="about-tag">Matcha</span>
+          <span class="about-tag">Handcrafted</span>
+          <span class="about-tag">Cainta, Rizal</span>
+          <span class="about-tag">Inside Cre8 Salon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     GALLERY
+══════════════════════════════════════════════════════════ -->
+<section class="gallery" id="gallery">
+  <div class="inner">
+    <div class="reveal">
+      <span class="eyebrow">Atmosphere & Craft</span>
+      <h2 class="section-title">Life at <em>Cre8</em></h2>
+    </div>
+  </div>
+
+  <div style="
+    max-width: var(--max-w);
+    margin-inline: auto;
+    padding-inline: max(var(--gutter), env(safe-area-inset-left,0px));
+  ">
+    <div class="gallery-grid">
+      <div class="gallery-item reveal stagger-1"><canvas class="gallery-canvas" id="gal0" aria-label="Coffee close-up"></canvas></div>
+      <div class="gallery-item reveal stagger-2"><canvas class="gallery-canvas" id="gal1" aria-label="Latte art"></canvas></div>
+      <div class="gallery-item reveal stagger-3"><canvas class="gallery-canvas" id="gal2" aria-label="Café ambiance"></canvas></div>
+      <div class="gallery-item reveal stagger-4"><canvas class="gallery-canvas" id="gal3" aria-label="Espresso pour"></canvas></div>
+      <div class="gallery-item reveal stagger-5"><canvas class="gallery-canvas" id="gal4" aria-label="Matcha preparation"></canvas></div>
+      <div class="gallery-item reveal stagger-1"><canvas class="gallery-canvas" id="gal5" aria-label="Coffee beans"></canvas></div>
+      <div class="gallery-item reveal stagger-2"><canvas class="gallery-canvas" id="gal6" aria-label="Pastry"></canvas></div>
+      <div class="gallery-item reveal stagger-3"><canvas class="gallery-canvas" id="gal7" aria-label="Café interior"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     LOCATION
+══════════════════════════════════════════════════════════ -->
+<section class="location" id="location">
+  <div class="inner">
+    <div class="reveal">
+      <span class="eyebrow">Come Visit</span>
+      <h2 class="section-title">Find us in <em>Cainta</em></h2>
+    </div>
+
+    <div class="location-layout" style="margin-top: 3rem;">
+      <div class="reveal-left">
+        <div class="location-map">
+          <canvas id="mapCanvas" style="width:100%;height:100%;display:block;" aria-label="Map showing Cre8 Cafe location"></canvas>
+        </div>
+        <p style="font-size:0.75rem;color:var(--muted);margin-top:0.75rem;line-height:1.6;">
+          114 Ortigas Avenue Extension, Cainta, Rizal — inside Cre8 Salon
+        </p>
+      </div>
+
+      <div class="reveal-right">
+        <div class="location-address-block">
+          <div class="location-address-line">Inside Cre8 Salon</div>
+          <div class="location-address-line">114 Ortigas Ave Ext</div>
+          <div class="location-address-line">Cainta, Rizal</div>
+          <div class="location-address-sub" style="margin-top:0.75rem;">Philippines</div>
+        </div>
+
+        <div class="location-divider"></div>
+
+        <div>
+          <a href="https://www.facebook.com/Cre8SalonCainta" target="_blank" rel="noopener" class="contact-row" style="display:flex;text-decoration:none;">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </div>
+            <div>
+              <span class="contact-label">Facebook</span>
+              <span class="contact-value">@Cre8SalonCainta</span>
+            </div>
+          </a>
+
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <span class="contact-label">Location</span>
+              <span class="contact-value">Inside Cre8 Salon, Cainta</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://www.facebook.com/Cre8SalonCainta" target="_blank" rel="noopener" class="fb-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Visit Our Facebook Page
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="inner">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-name">Cre8<span>.</span>Cafe</div>
+        <p class="footer-brand-desc">A specialty coffee café inside Cre8 Salon, Cainta, Rizal. Crafting moments, one cup at a time.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="#drinks">Drinks</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#location">Visit Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Connect</div>
+        <ul class="footer-links">
+          <li><a href="https://www.facebook.com/Cre8SalonCainta" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="#location">114 Ortigas Ave Ext</a></li>
+          <li><a href="#location">Cainta, Rizal</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2024 Cre8 Cafe · Cainta, Rizal</p>
+      <p class="footer-disclaimer">This is an unofficial website concept, not an official business website. Information may not be current or complete.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════════ -->
+<script>
+/* ── Helpers ─────────────────────────────────────────── */
+function lerp(a, b, t) { return a + (b - a) * t; }
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function hex(h) {
+  const r = parseInt(h.slice(1,3),16), g = parseInt(h.slice(3,5),16), b = parseInt(h.slice(5,7),16);
+  return [r,g,b];
+}
+function rgba(r,g,b,a=1) { return `rgba(${r},${g},${b},${a})`; }
+
+/* ── Color palette references ────────────────────────── */
+const C = {
+  espresso:   [44,  24,  16],
+  darkRoast:  [26,  15,  10],
+  coffee:     [107, 58,  42],
+  caramel:    [200, 134, 90],
+  cream:      [245, 239, 230],
+  parchment:  [237, 228, 214],
+  fog:        [212, 201, 188],
+  matcha:     [124, 150, 80],
+  matchaDark: [80,  100, 50],
+  chocolate:  [60,  35,  25],
+  milk:       [250, 245, 238],
+  leafGreen:  [90,  130, 60],
+};
+
+/* ── Noise function (simple 2D) ──────────────────────── */
+function noise2(x, y, seed=0) {
+  const n = Math.sin(x * 127.1 + y * 311.7 + seed * 419.2) * 43758.5453;
+  return n - Math.floor(n);
+}
+
+/* ═══════════════════════════════════════════════════════
+   HERO CANVAS — rich coffee background scene
+══════════════════════════════════════════════════════════ */
+(function() {
+  const canvas = document.getElementById('heroCanvas');
+  if (!canvas) return;
+  let W, H, animId;
+  let t = 0;
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); });
+
+  /* Coffee bean particles */
+  const beans = Array.from({length: 60}, () => ({
+    x: Math.random() * 1,
+    y: Math.random() * 1,
+    size: 4 + Math.random() * 14,
+    angle: Math.random() * Math.PI,
+    speed: 0.00003 + Math.random() * 0.00005,
+    drift: (Math.random() - 0.5) * 0.0002,
+    opacity: 0.04 + Math.random() * 0.12,
+  }));
+
+  function drawBean(ctx, x, y, r, angle, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r, r * 0.65, 0, 0, Math.PI * 2);
+    const [cr, cg, cb] = C.caramel;
+    ctx.fillStyle = rgba(cr, cg, cb);
+    ctx.fill();
+    // crease
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.6, 0);
+    ctx.quadraticCurveTo(0, -r * 0.15, r * 0.6, 0);
+    ctx.strokeStyle = rgba(...C.espresso, 0.4);
+    ctx.lineWidth = r * 0.12;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* Steam wisps */
+  const wisps = Array.from({length: 8}, (_, i) => ({
+    x: 0.3 + i * 0.1,
+    phase: i * 1.1,
+    amp: 0.025 + Math.random() * 0.02,
+    speed: 0.0004 + Math.random() * 0.0003,
+  }));
+
+  function draw(ts) {
+    t = ts * 0.001;
+    ctx.clearRect(0, 0, W, H);
+
+    /* Base texture */
+    const bg = ctx.createRadialGradient(W*0.65, H*0.4, 0, W*0.65, H*0.4, W*0.9);
+    bg.addColorStop(0, rgba(...C.coffee, 0.6));
+    bg.addColorStop(0.5, rgba(...C.espresso, 0.5));
+    bg.addColorStop(1, rgba(...C.darkRoast, 0.9));
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    /* Atmospheric light pool */
+    const pool = ctx.createRadialGradient(W*0.72, H*0.35, 0, W*0.72, H*0.35, W*0.5);
+    pool.addColorStop(0, rgba(...C.caramel, 0.18));
+    pool.addColorStop(0.5, rgba(...C.caramel, 0.05));
+    pool.addColorStop(1, 'transparent');
+    ctx.fillStyle = pool;
+    ctx.fillRect(0, 0, W, H);
+
+    /* Swirling coffee texture */
+    for (let i = 0; i < 6; i++) {
+      const cx = W * (0.4 + 0.3 * Math.sin(t * 0.07 + i * 1.2));
+      const cy = H * (0.3 + 0.4 * Math.cos(t * 0.05 + i * 0.8));
+      const r  = W * (0.1 + 0.15 * (0.5 + 0.5 * Math.sin(i)));
+      const swirl = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+      swirl.addColorStop(0, rgba(...C.coffee, 0.07));
+      swirl.addColorStop(1, 'transparent');
+      ctx.fillStyle = swirl;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    /* Coffee cup silhouette on the right */
+    const cupX = W * 0.72, cupY = H * 0.52, cupW = W * 0.22, cupH = H * 0.38;
+    // Saucer
+    ctx.save();
+    ctx.globalAlpha = 0.18;
+    ctx.beginPath();
+    ctx.ellipse(cupX, cupY + cupH * 0.52, cupW * 0.65, cupH * 0.1, 0, 0, Math.PI * 2);
+    ctx.fillStyle = rgba(...C.parchment);
+    ctx.fill();
+    ctx.restore();
+    // Cup body
+    ctx.save();
+    ctx.globalAlpha = 0.22;
+    ctx.beginPath();
+    ctx.moveTo(cupX - cupW*0.42, cupY - cupH*0.4);
+    ctx.quadraticCurveTo(cupX - cupW*0.5, cupY + cupH*0.5, cupX - cupW*0.3, cupY + cupH*0.5);
+    ctx.lineTo(cupX + cupW*0.3, cupY + cupH*0.5);
+    ctx.quadraticCurveTo(cupX + cupW*0.5, cupY + cupH*0.5, cupX + cupW*0.42, cupY - cupH*0.4);
+    ctx.closePath();
+    const cupGrad = ctx.createLinearGradient(cupX - cupW*0.5, 0, cupX + cupW*0.5, 0);
+    cupGrad.addColorStop(0, rgba(...C.cream));
+    cupGrad.addColorStop(0.4, rgba(...C.fog));
+    cupGrad.addColorStop(1, rgba(...C.parchment));
+    ctx.fillStyle = cupGrad;
+    ctx.fill();
+    // Coffee inside
+    ctx.beginPath();
+    ctx.ellipse(cupX, cupY - cupH*0.38, cupW*0.38, cupH*0.08, 0, 0, Math.PI*2);
+    ctx.fillStyle = rgba(...C.espresso, 0.9);
+    ctx.fill();
+    // Latte art swirl on coffee
+    ctx.beginPath();
+    ctx.arc(cupX - cupW*0.1, cupY - cupH*0.38, cupW*0.12, 0.2, Math.PI*1.8);
+    ctx.strokeStyle = rgba(...C.cream, 0.6);
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    // Handle
+    ctx.beginPath();
+    ctx.arc(cupX + cupW*0.5, cupY + cupH*0.05, cupW*0.18, -Math.PI*0.5, Math.PI*0.5);
+    ctx.strokeStyle = rgba(...C.cream, 0.5);
+    ctx.lineWidth = cupW * 0.07;
+    ctx.stroke();
+    ctx.restore();
+
+    /* Steam wisps above cup */
+    wisps.forEach((w, i) => {
+      ctx.save();
+      ctx.globalAlpha = 0.07 + 0.05 * Math.sin(t * 0.8 + w.phase);
+      const sx = W * w.x + Math.sin(t * 0.3 + w.phase) * W * w.amp;
+      const topY = cupY - cupH * 0.45 - H * 0.08;
+      ctx.beginPath();
+      ctx.moveTo(sx, topY);
+      for (let j = 0; j < 10; j++) {
+        const seg = j / 10;
+        const wx = sx + Math.sin(t * 0.4 + w.phase + seg * 4) * W * 0.025;
+        const wy = lerp(topY, topY - H * 0.14, seg);
+        ctx.lineTo(wx, wy);
+      }
+      ctx.strokeStyle = rgba(...C.cream);
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    /* Floating coffee beans */
+    beans.forEach(b => {
+      b.y -= b.speed;
+      b.x += b.drift;
+      if (b.y < 0) { b.y = 1; b.x = Math.random(); }
+      if (b.x < 0 || b.x > 1) b.drift *= -1;
+      drawBean(ctx, b.x * W, b.y * H, b.size, b.angle + t * 0.2, b.opacity);
+    });
+
+    /* Vignette */
+    const vig = ctx.createRadialGradient(W/2, H/2, H*0.2, W/2, H/2, H*0.9);
+    vig.addColorStop(0, 'transparent');
+    vig.addColorStop(1, rgba(...C.darkRoast, 0.65));
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+
+    animId = requestAnimationFrame(draw);
+  }
+
+  animId = requestAnimationFrame(draw);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAnimationFrame(animId);
+    else animId = requestAnimationFrame(draw);
+  });
+})();
+
+/* ═══════════════════════════════════════════════════════
+   DRINK CARDS — illustrative canvases
+══════════════════════════════════════════════════════════ */
+function drawDrinkCard(id, drawFn) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return;
+
+  function setup() {
+    const W = canvas.width  = canvas.offsetWidth;
+    const H = canvas.height = canvas.offsetHeight;
+    if (W < 2 || H < 2) return;
+    const ctx = canvas.getContext('2d');
+    drawFn(ctx, W, H);
+  }
+  setup();
+  const ro = new ResizeObserver(setup);
+  ro.observe(canvas);
+}
+
+/* Spanish Latte */
+drawDrinkCard('drinkSpanish', (ctx, W, H) => {
+  // Background — warm wood counter
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, rgba(...C.coffee, 1));
+  bg.addColorStop(1, rgba(...C.espresso, 1));
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  // Warm counter texture
+  for(let i = 0; i < 8; i++) {
+    ctx.beginPath();
+    ctx.moveTo(0, H * (0.3 + i * 0.1) + (Math.random()-0.5)*20);
+    ctx.lineTo(W, H * (0.32 + i * 0.1) + (Math.random()-0.5)*20);
+    ctx.strokeStyle = rgba(...C.espresso, 0.15);
+    ctx.lineWidth = 1 + Math.random() * 2;
+    ctx.stroke();
+  }
+
+  // Glass
+  const gx = W * 0.5, gy = H * 0.78, gw = W * 0.32, gh = H * 0.52;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(gx - gw*0.42, gy - gh);
+  ctx.lineTo(gx - gw*0.38, gy);
+  ctx.lineTo(gx + gw*0.38, gy);
+  ctx.lineTo(gx + gw*0.42, gy - gh);
+  ctx.closePath();
+  ctx.fillStyle = rgba(...C.milk, 0.08);
+  ctx.strokeStyle = rgba(...C.cream, 0.3);
+  ctx.lineWidth = 1.5;
+  ctx.fill(); ctx.stroke();
+
+  // Ice cubes
+  [[gx-gw*0.15, gy-gh*0.18], [gx+gw*0.1, gy-gh*0.28], [gx-gw*0.05, gy-gh*0.4]].forEach(([ix, iy]) => {
+    ctx.save();
+    ctx.translate(ix, iy);
+    ctx.rotate(0.3);
+    const s = W * 0.07;
+    ctx.beginPath();
+    ctx.rect(-s/2, -s/2, s, s);
+    ctx.fillStyle = rgba(...C.milk, 0.18);
+    ctx.strokeStyle = rgba(...C.cream, 0.4);
+    ctx.lineWidth = 1;
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+  });
+
+  // Coffee liquid layers
+  // Condensed milk layer (bottom)
+  ctx.beginPath();
+  ctx.moveTo(gx - gw*0.37, gy - gh*0.08);
+  ctx.lineTo(gx + gw*0.37, gy - gh*0.08);
+  ctx.lineTo(gx + gw*0.38, gy);
+  ctx.lineTo(gx - gw*0.38, gy);
+  ctx.closePath();
+  ctx.fillStyle = rgba(...C.parchment, 0.6);
+  ctx.fill();
+  // Espresso layer (top)
+  ctx.beginPath();
+  const espY = gy - gh * 0.72;
+  ctx.moveTo(gx - gw*0.42, espY);
+  ctx.lineTo(gx - gw*0.4, espY + gh*0.14);
+  ctx.lineTo(gx + gw*0.4, espY + gh*0.14);
+  ctx.lineTo(gx + gw*0.42, espY);
+  const eGrad = ctx.createLinearGradient(0, espY, 0, espY + gh*0.14);
+  eGrad.addColorStop(0, rgba(...C.espresso, 0.95));
+  eGrad.addColorStop(1, rgba(...C.coffee, 0.7));
+  ctx.fillStyle = eGrad; ctx.fill();
+  // Milk foam
+  ctx.beginPath();
+  ctx.ellipse(gx, espY + gh*0.02, gw*0.35, gh*0.04, 0, 0, Math.PI*2);
+  ctx.fillStyle = rgba(...C.cream, 0.5);
+  ctx.fill();
+
+  // Straw
+  ctx.beginPath();
+  ctx.moveTo(gx + gw*0.2, gy - gh*1.1);
+  ctx.lineTo(gx + gw*0.22, gy);
+  ctx.strokeStyle = rgba(...C.caramel);
+  ctx.lineWidth = W * 0.025;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  // Highlight on glass
+  ctx.beginPath();
+  ctx.moveTo(gx - gw*0.38, gy - gh*0.9);
+  ctx.lineTo(gx - gw*0.33, gy - gh*0.1);
+  ctx.strokeStyle = rgba(...C.cream, 0.12);
+  ctx.lineWidth = W * 0.025;
+  ctx.stroke();
+});
+
+/* Mocha Latte */
+drawDrinkCard('drinkMocha', (ctx, W, H) => {
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, rgba(...C.chocolate, 1));
+  bg.addColorStop(1, rgba(...C.espresso, 1));
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  // Cocoa atmosphere
+  const glow = ctx.createRadialGradient(W*0.5, H*0.4, 0, W*0.5, H*0.4, W*0.6);
+  glow.addColorStop(0, rgba(...C.caramel, 0.12));
+  glow.addColorStop(1, 'transparent');
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+
+  // Tall glass
+  const gx = W*0.5, gy = H*0.8, gw = W*0.3, gh = H*0.55;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(gx - gw*0.44, gy - gh);
+  ctx.bezierCurveTo(gx - gw*0.5, gy - gh*0.5, gx - gw*0.42, gy - gh*0.1, gx - gw*0.4, gy);
+  ctx.lineTo(gx + gw*0.4, gy);
+  ctx.bezierCurveTo(gx + gw*0.42, gy - gh*0.1, gx + gw*0.5, gy - gh*0.5, gx + gw*0.44, gy - gh);
+  ctx.closePath();
+  ctx.fillStyle = rgba(0,0,0, 0.12);
+  ctx.strokeStyle = rgba(...C.cream, 0.25);
+  ctx.lineWidth = 1.5;
+  ctx.fill(); ctx.stroke();
+  ctx.restore();
+
+  // Ice layer
+  for (let i = 0; i < 4; i++) {
+    const ix = gx + (Math.random()-0.5)*gw*0.5;
+    const iy = gy - gh * (0.1 + Math.random()*0.3);
+    ctx.save(); ctx.translate(ix, iy); ctx.rotate(Math.random()*0.6);
+    const s = W * 0.06;
+    ctx.beginPath(); ctx.rect(-s/2,-s/2,s,s);
+    ctx.fillStyle = rgba(...C.milk, 0.15);
+    ctx.strokeStyle = rgba(...C.cream, 0.3); ctx.lineWidth = 1;
+    ctx.fill(); ctx.stroke(); ctx.restore();
+  }
+
+  // Chocolate sauce
+  const cGrad = ctx.createLinearGradient(0, gy-gh*0.55, 0, gy);
+  cGrad.addColorStop(0, rgba(...C.chocolate, 0.9));
+  cGrad.addColorStop(0.4, rgba(100, 55, 35, 0.85));
+  cGrad.addColorStop(1, rgba(...C.parchment, 0.3));
+  ctx.beginPath();
+  ctx.moveTo(gx - gw*0.4, gy - gh*0.55);
+  ctx.lineTo(gx + gw*0.4, gy - gh*0.55);
+  ctx.lineTo(gx + gw*0.4, gy);
+  ctx.lineTo(gx - gw*0.4, gy);
+  ctx.fillStyle = cGrad; ctx.fill();
+
+  // Milk foam top
+  const fY = gy - gh * 0.9;
+  ctx.beginPath();
+  ctx.ellipse(gx, fY, gw*0.35, gh*0.045, 0, 0, Math.PI*2);
+  const fGrad = ctx.createRadialGradient(gx, fY, 0, gx, fY, gw*0.35);
+  fGrad.addColorStop(0, rgba(...C.cream, 0.95));
+  fGrad.addColorStop(1, rgba(...C.parchment, 0.6));
+  ctx.fillStyle = fGrad; ctx.fill();
+  // Chocolate drizzle
+  ctx.beginPath();
+  ctx.arc(gx, fY, gw*0.18, 0, Math.PI*2);
+  ctx.strokeStyle = rgba(...C.chocolate, 0.7);
+  ctx.lineWidth = 2; ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(gx, fY - gw*0.18);
+  ctx.lineTo(gx, fY + gw*0.18);
+  ctx.strokeStyle = rgba(...C.chocolate, 0.5);
+  ctx.lineWidth = 1.5; ctx.stroke();
+});
+
+/* Matcha */
+drawDrinkCard('drinkMatcha', (ctx, W, H) => {
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, rgba(45, 65, 30, 1));
+  bg.addColorStop(1, rgba(28, 42, 20, 1));
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  // Green atmosphere
+  const glow = ctx.createRadialGradient(W*0.5, H*0.3, 0, W*0.5, H*0.3, W*0.7);
+  glow.addColorStop(0, rgba(...C.matcha, 0.2));
+  glow.addColorStop(1, 'transparent');
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+
+  // Cup bowl — matcha
+  const cx = W*0.5, cy = H*0.6, r = W*0.3;
+  // Bowl shape
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(cx - r, cy - r*0.2);
+  ctx.bezierCurveTo(cx - r*1.0, cy + r*0.6, cx - r*0.5, cy + r*0.85, cx, cy + r*0.85);
+  ctx.bezierCurveTo(cx + r*0.5, cy + r*0.85, cx + r*1.0, cy + r*0.6, cx + r, cy - r*0.2);
+  ctx.closePath();
+  ctx.fillStyle = rgba(240, 230, 210, 0.9);
+  ctx.strokeStyle = rgba(...C.cream, 0.3);
+  ctx.lineWidth = 2;
+  ctx.fill(); ctx.stroke();
+
+  // Matcha liquid inside bowl
+  ctx.save();
+  ctx.clip();
+  const mGrad = ctx.createRadialGradient(cx, cy + r*0.2, 0, cx, cy + r*0.2, r*0.9);
+  mGrad.addColorStop(0, rgba(...C.matcha, 0.95));
+  mGrad.addColorStop(0.6, rgba(...C.matchaDark, 0.95));
+  mGrad.addColorStop(1, rgba(55, 80, 35, 1));
+  ctx.fillStyle = mGrad;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + r*0.1, r*0.85, r*0.72, 0, 0, Math.PI*2);
+  ctx.fill();
+
+  // Matcha surface swirl
+  ctx.beginPath();
+  for (let a = 0; a < Math.PI*2; a += 0.15) {
+    const sr = r * 0.4 * (0.5 + 0.5 * Math.sin(a * 2.5));
+    const sx = cx + sr * Math.cos(a);
+    const sy = cy + r*0.1 + sr * 0.5 * Math.sin(a);
+    if (a === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+  }
+  ctx.strokeStyle = rgba(...C.leafGreen, 0.5);
+  ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.restore(); ctx.restore();
+
+  // Rim of bowl top
+  ctx.beginPath();
+  ctx.ellipse(cx, cy - r*0.18, r, r*0.14, 0, 0, Math.PI*2);
+  ctx.strokeStyle = rgba(240, 230, 210, 0.5);
+  ctx.lineWidth = 2; ctx.stroke();
+
+  // Bamboo whisk hint
+  ctx.save();
+  ctx.translate(cx + r*0.5, cy - r*0.6);
+  ctx.rotate(0.4);
+  for (let i = -3; i <= 3; i++) {
+    ctx.beginPath();
+    ctx.moveTo(i * 3, 0);
+    ctx.lineTo(i * 3 + Math.sin(i) * 5, r*0.4);
+    ctx.strokeStyle = rgba(180, 150, 100, 0.5);
+    ctx.lineWidth = 1.5; ctx.stroke();
+  }
+  ctx.restore();
+
+  // Dusted matcha powder on rim
+  for (let i = 0; i < 20; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const pd = r * (0.9 + Math.random() * 0.15);
+    ctx.beginPath();
+    ctx.arc(cx + Math.cos(a)*pd, cy - r*0.18 + Math.sin(a)*pd*0.14, 1 + Math.random()*2, 0, Math.PI*2);
+    ctx.fillStyle = rgba(...C.matcha, 0.5);
+    ctx.fill();
+  }
+});
+
+/* Hot Coffee */
+drawDrinkCard('drinkHot', (ctx, W, H) => {
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, rgba(80, 48, 32, 1));
+  bg.addColorStop(1, rgba(...C.espresso, 1));
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  const warm = ctx.createRadialGradient(W*0.5, H*0.5, 0, W*0.5, H*0.5, W*0.6);
+  warm.addColorStop(0, rgba(...C.caramel, 0.15));
+  warm.addColorStop(1, 'transparent');
+  ctx.fillStyle = warm; ctx.fillRect(0, 0, W, H);
+
+  // Mug
+  const mx = W*0.5, my = H*0.65, mw = W*0.38, mh = H*0.32;
+  // Shadow
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(mx, my + mh*0.55, mw*0.5, mh*0.1, 0, 0, Math.PI*2);
+  ctx.fillStyle = rgba(0,0,0,0.3); ctx.fill();
+
+  // Mug body
+  ctx.beginPath();
+  ctx.moveTo(mx - mw*0.45, my - mh*0.5);
+  ctx.lineTo(mx - mw*0.42, my + mh*0.5);
+  ctx.quadraticCurveTo(mx - mw*0.42, my + mh*0.56, mx - mw*0.3, my + mh*0.56);
+  ctx.lineTo(mx + mw*0.3, my + mh*0.56);
+  ctx.quadraticCurveTo(mx + mw*0.42, my + mh*0.56, mx + mw*0.42, my + mh*0.5);
+  ctx.lineTo(mx + mw*0.45, my - mh*0.5);
+  ctx.closePath();
+  const mugGrad = ctx.createLinearGradient(mx - mw*0.5, 0, mx + mw*0.5, 0);
+  mugGrad.addColorStop(0, rgba(...C.parchment, 0.9));
+  mugGrad.addColorStop(0.3, rgba(...C.cream, 0.95));
+  mugGrad.addColorStop(0.8, rgba(...C.fog, 0.8));
+  mugGrad.addColorStop(1, rgba(...C.parchment, 0.6));
+  ctx.fillStyle = mugGrad; ctx.fill();
+  ctx.strokeStyle = rgba(...C.fog, 0.4); ctx.lineWidth = 1; ctx.stroke();
+
+  // Coffee surface
+  ctx.beginPath();
+  ctx.ellipse(mx, my - mh*0.44, mw*0.42, mh*0.08, 0, 0, Math.PI*2);
+  const coffeeGrad = ctx.createRadialGradient(mx, my - mh*0.44, 0, mx, my - mh*0.44, mw*0.42);
+  coffeeGrad.addColorStop(0, rgba(90, 55, 35, 0.95));
+  coffeeGrad.addColorStop(0.6, rgba(...C.espresso, 0.98));
+  coffeeGrad.addColorStop(1, rgba(...C.darkRoast, 0.9));
+  ctx.fillStyle = coffeeGrad; ctx.fill();
+  // Latte art
+  ctx.beginPath();
+  ctx.arc(mx - mw*0.08, my - mh*0.44, mw*0.14, 0, Math.PI*2);
+  ctx.fillStyle = rgba(...C.parchment, 0.25); ctx.fill();
+  ctx.beginPath();
+  ctx.arc(mx + mw*0.1, my - mh*0.44, mw*0.08, 0, Math.PI*2);
+  ctx.fillStyle = rgba(...C.parchment, 0.15); ctx.fill();
+
+  // Handle
+  ctx.beginPath();
+  ctx.arc(mx + mw*0.52, my + mh*0.05, mw*0.22, -Math.PI*0.5, Math.PI*0.5);
+  ctx.strokeStyle = rgba(...C.parchment, 0.8);
+  ctx.lineWidth = mw * 0.1; ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(mx + mw*0.52, my + mh*0.05, mw*0.22, -Math.PI*0.5, Math.PI*0.5);
+  ctx.strokeStyle = rgba(...C.fog, 0.3);
+  ctx.lineWidth = mw * 0.1 - 2; ctx.stroke();
+  ctx.restore();
+
+  // Steam
+  for (let i = 0; i < 3; i++) {
+    const sx = mx + (i-1) * mw*0.22;
+    const baseY = my - mh*0.52;
+    ctx.save();
+    ctx.globalAlpha = 0.18 - i*0.02;
+    ctx.beginPath();
+    ctx.moveTo(sx, baseY);
+    ctx.quadraticCurveTo(sx + mw*0.08 * (i%2===0?1:-1), baseY - H*0.07, sx, baseY - H*0.14);
+    ctx.quadraticCurveTo(sx - mw*0.06 * (i%2===0?1:-1), baseY - H*0.21, sx, baseY - H*0.28);
+    ctx.strokeStyle = rgba(...C.cream);
+    ctx.lineWidth = 2 + i*0.5;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.restore();
+  }
+});
+
+/* ═══════════════════════════════════════════════════════
+   ABOUT CANVAS
+══════════════════════════════════════════════════════════ */
+(function() {
+  const canvas = document.getElementById('aboutCanvas');
+  if (!canvas) return;
+  function draw() {
+    const W = canvas.width  = canvas.offsetWidth;
+    const H = canvas.height = canvas.offsetHeight;
+    if (W < 2 || H < 2) return;
+    const ctx = canvas.getContext('2d');
+
+    // Warm café interior
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, rgba(90, 60, 40, 1));
+    bg.addColorStop(0.5, rgba(70, 45, 28, 1));
+    bg.addColorStop(1, rgba(...C.espresso, 1));
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    // Window light from top-right
+    const light = ctx.createRadialGradient(W*0.85, 0, 0, W*0.85, 0, H*0.9);
+    light.addColorStop(0, rgba(...C.parchment, 0.3));
+    light.addColorStop(0.4, rgba(...C.caramel, 0.12));
+    light.addColorStop(1, 'transparent');
+    ctx.fillStyle = light; ctx.fillRect(0, 0, W, H);
+
+    // Wooden shelf / counter
+    const shelfY = H * 0.72;
+    ctx.fillStyle = rgba(80, 50, 30, 1);
+    ctx.fillRect(0, shelfY, W, H - shelfY);
+    for (let i = 0; i < 5; i++) {
+      ctx.beginPath();
+      ctx.moveTo(0, shelfY + i * ((H-shelfY)/4));
+      ctx.lineTo(W, shelfY + i * ((H-shelfY)/4) + 8);
+      ctx.strokeStyle = rgba(...C.espresso, 0.3); ctx.lineWidth = 2; ctx.stroke();
+    }
+    // Counter edge
+    ctx.fillStyle = rgba(...C.caramel, 0.5);
+    ctx.fillRect(0, shelfY - 4, W, 4);
+
+    // Plant / greenery silhouette
+    ctx.save();
+    ctx.translate(W*0.08, shelfY);
+    for (let i = 0; i < 7; i++) {
+      const a = (i/7) * Math.PI * 2;
+      const r = 25 + Math.random() * 20;
+      ctx.beginPath();
+      ctx.ellipse(Math.cos(a)*15, -Math.abs(Math.sin(a)) * 55 - 20, r*0.3, r, a, 0, Math.PI*2);
+      ctx.fillStyle = rgba(...C.leafGreen, 0.6 + Math.random()*0.2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Cups on shelf
+    [[W*0.35, shelfY], [W*0.5, shelfY], [W*0.65, shelfY]].forEach(([cx, cy], i) => {
+      const cw = 18, ch = 22;
+      ctx.save();
+      ctx.fillStyle = rgba(...[C.cream, C.parchment, C.fog][i], 0.75);
+      ctx.beginPath();
+      ctx.moveTo(cx-cw, cy-ch); ctx.lineTo(cx-cw*0.9, cy); ctx.lineTo(cx+cw*0.9, cy); ctx.lineTo(cx+cw, cy-ch);
+      ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(cx, cy-ch+1, cw*0.9, ch*0.15, 0, 0, Math.PI*2);
+      ctx.fillStyle = rgba(...C.espresso, 0.4); ctx.fill();
+      ctx.restore();
+    });
+
+    // Warm vignette
+    const vig = ctx.createRadialGradient(W*0.5, H*0.5, H*0.1, W*0.5, H*0.5, H*0.8);
+    vig.addColorStop(0, 'transparent');
+    vig.addColorStop(1, rgba(...C.espresso, 0.5));
+    ctx.fillStyle = vig; ctx.fillRect(0, 0, W, H);
+  }
+  draw();
+  const ro = new ResizeObserver(draw); ro.observe(canvas);
+})();
+
+/* About accent */
+(function() {
+  const canvas = document.getElementById('aboutAccentCanvas');
+  if (!canvas) return;
+  function draw() {
+    const W = canvas.width = canvas.offsetWidth;
+    const H = canvas.height = canvas.offsetHeight;
+    if (W<2||H<2) return;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0,0,W,H);
+    for (let i=0; i<30; i++) {
+      const x = Math.random()*W, y = Math.random()*H;
+      const r = 2 + Math.random()*8;
+      ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+      ctx.fillStyle = rgba(...C.espresso, 0.08 + Math.random()*0.1);
+      ctx.fill();
+    }
+  }
+  draw();
+  const ro = new ResizeObserver(draw); ro.observe(canvas);
+})();
+
+/* ═══════════════════════════════════════════════════════
+   GALLERY CANVASES
+══════════════════════════════════════════════════════════ */
+const galleryScenes = [
+  // 0 — Close-up: espresso crema
+  (ctx, W, H) => {
+    ctx.fillStyle = rgba(...C.espresso, 1); ctx.fillRect(0,0,W,H);
+    const cup = { x: W*0.5, y: H*0.6, r: Math.min(W,H)*0.35 };
+    ctx.beginPath(); ctx.arc(cup.x, cup.y, cup.r*1.1, 0, Math.PI*2);
+    ctx.fillStyle = rgba(...C.parchment, 0.9); ctx.fill();
+    ctx.beginPath(); ctx.arc(cup.x, cup.y, cup.r*1.0, 0, Math.PI*2);
+    ctx.fillStyle = rgba(...C.cream, 0.5); ctx.fill();
+    const crema = ctx.createRadialGradient(cup.x, cup.y, 0, cup.x, cup.y, cup.r*0.85);
+    crema.addColorStop(0, rgba(140, 85, 45, 1));
+    crema.addColorStop(0.4, rgba(100, 58, 30, 1));
+    crema.addColorStop(0.8, rgba(...C.espresso, 1));
+    crema.addColorStop(1, rgba(...C.darkRoast, 0.8));
+    ctx.beginPath(); ctx.arc(cup.x, cup.y, cup.r*0.85, 0, Math.PI*2);
+    ctx.fillStyle = crema; ctx.fill();
+    // Crema tiger stripes
+    for (let a = 0; a < Math.PI*2; a += 0.3) {
+      ctx.beginPath();
+      ctx.arc(cup.x, cup.y, cup.r*(0.3 + 0.4*(Math.sin(a*3)+1)*0.5), a, a+0.25);
+      ctx.strokeStyle = rgba(160, 100, 55, 0.3); ctx.lineWidth = cup.r*0.08; ctx.stroke();
+    }
+    const vig = ctx.createRadialGradient(W*0.5, H*0.5, 0, W*0.5, H*0.5, Math.max(W,H)*0.6);
+    vig.addColorStop(0.4, 'transparent'); vig.addColorStop(1, rgba(...C.espresso, 0.7));
+    ctx.fillStyle = vig; ctx.fillRect(0,0,W,H);
+  },
+
+  // 1 — Latte art — heart
+  (ctx, W, H) => {
+    ctx.fillStyle = rgba(60, 38, 25, 1); ctx.fillRect(0,0,W,H);
+    const warm = ctx.createRadialGradient(W*0.5, H*0.4, 0, W*0.5, H*0.4, W*0.7);
+    warm.addColorStop(0, rgba(...C.caramel, 0.15)); warm.addColorStop(1,'transparent');
+    ctx.fillStyle = warm; ctx.fillRect(0,0,W,H);
+    const lx = W*0.5, ly = H*0.5, lr = Math.min(W,H)*0.42;
+    // Cup rim
+    ctx.beginPath(); ctx.ellipse(lx, ly, lr, lr*0.95, 0, 0, Math.PI*2);
+    ctx.fillStyle = rgba(...C.cream, 0.12); ctx.strokeStyle = rgba(...C.cream, 0.25);
+    ctx.lineWidth = 2; ctx.fill(); ctx.stroke();
+    // Coffee surface
+    ctx.beginPath(); ctx.ellipse(lx, ly, lr*0.88, lr*0.83, 0, 0, Math.PI*2);
+    const sf = ctx.createRadialGradient(lx, ly, 0, lx, ly, lr*0.88);
+    sf.addColorStop(0, rgba(110, 65, 38, 1));
+    sf.addColorStop(0.7, rgba(...C.espresso, 1));
+    sf.addColorStop(1, rgba(...C.darkRoast, 1));
+    ctx.fillStyle = sf; ctx.fill();
+    // Heart latte art
+    ctx.save();
+    ctx.translate(lx, ly - lr*0.08);
+    const hs = lr * 0.5;
+    ctx.beginPath();
+    ctx.moveTo(0, hs*0.3);
+    ctx.bezierCurveTo(-hs, -hs*0.1, -hs*0.9, -hs*0.7, 0, -hs*0.1);
+    ctx.bezierCurveTo(hs*0.9, -hs*0.7, hs, -hs*0.1, 0, hs*0.3);
+    ctx.fillStyle = rgba(...C.parchment, 0.75); ctx.fill();
+    // Stem
+    ctx.beginPath();
+    ctx.moveTo(0, hs*0.3); ctx.lineTo(0, hs*0.6);
+    ctx.strokeStyle = rgba(...C.parchment, 0.6); ctx.lineWidth = hs*0.1; ctx.stroke();
+    // Fern loops
+    for (let i = 0; i < 4; i++) {
+      const fy = hs * (0.37 + i*0.06);
+      ctx.beginPath(); ctx.arc(-hs*0.08, fy, hs*0.09, 0, Math.PI*2);
+      ctx.fillStyle = rgba(...C.parchment, 0.3); ctx.fill();
+      ctx.beginPath(); ctx.arc(hs*0.08, fy, hs*0.09, 0, Math.PI*2);
+      ctx.fillStyle = rgba(...C.parchment, 0.3); ctx.fill();
+    }
+    ctx.restore();
+  },
+
+  // 2 — Ambience — bokeh lights
+  (ctx, W, H) => {
+    ctx.fillStyle = rgba(20, 12, 8, 1); ctx.fillRect(0,0,W,H);
+    // Bokeh
+    const bokehs = [{x:0.2,y:0.3,r:40,c:C.caramel,a:0.3},{x:0.7,y:0.2,r:60,c:C.cream,a:0.12},{x:0.5,y:0.6,r:30,c:C.caramel,a:0.2},{x:0.9,y:0.7,r:50,c:C.parchment,a:0.1},{x:0.1,y:0.8,r:35,c:C.caramel,a:0.15},{x:0.6,y:0.9,r:45,c:C.cream,a:0.08},{x:0.35,y:0.15,r:25,c:C.caramel,a:0.25}];
+    bokehs.forEach(b => {
+      const g = ctx.createRadialGradient(b.x*W, b.y*H, 0, b.x*W, b.y*H, b.r);
+      g.addColorStop(0, rgba(...b.c, b.a)); g.addColorStop(0.5, rgba(...b.c, b.a*0.4)); g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    });
+    // Table surface
+    const tg = ctx.createLinearGradient(0, H*0.6, 0, H);
+    tg.addColorStop(0, rgba(60, 38, 25, 0.9)); tg.addColorStop(1, rgba(40, 25, 15, 1));
+    ctx.fillStyle = tg; ctx.fillRect(0, H*0.6, W, H*0.4);
+    // Coffee cup silhouette on table
+    const tcx = W*0.45, tcy = H*0.65, tw = W*0.15, th = H*0.2;
+    ctx.fillStyle = rgba(...C.parchment, 0.15);
+    ctx.beginPath(); ctx.moveTo(tcx-tw, tcy-th); ctx.lineTo(tcx-tw*0.9, tcy); ctx.lineTo(tcx+tw*0.9, tcy); ctx.lineTo(tcx+tw, tcy-th); ctx.closePath(); ctx.fill();
+    // Reflection
+    const ref = ctx.createLinearGradient(0, H*0.6, 0, H*0.65);
+    ref.addColorStop(0, rgba(...C.caramel, 0.15)); ref.addColorStop(1, 'transparent');
+    ctx.fillStyle = ref; ctx.fillRect(0, H*0.6, W, H*0.05);
+  },
+
+  // 3 — Espresso pour
+  (ctx, W, H) => {
+    ctx.fillStyle = rgba(35, 22, 14, 1); ctx.fillRect(0,0,W,H);
+    const light = ctx.createRadialGradient(W*0.5, H*0.3, 0, W*0.5, H*0.3, W*0.5);
+    light.addColorStop(0, rgba(...C.caramel, 0.2)); light.addColorStop(1,'transparent');
+    ctx.fillStyle = light; ctx.fillRect(0,0,W,H);
+    // Portafilter spout
+    ctx.save(); ctx.translate(W*0.5, 0);
+    // Spout
+    ctx.beginPath(); ctx.moveTo(-W*0.04, H*0.1); ctx.lineTo(-W*0.015, H*0.35); ctx.strokeStyle = rgba(...C.fog, 0.5); ctx.lineWidth = W*0.025; ctx.lineCap='round'; ctx.stroke();
+    // Espresso stream
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath(); ctx.moveTo(-W*0.015 + i*W*0.004, H*0.35);
+      for (let j = 0; j < 20; j++) {
+        const y = H*0.35 + j*(H*0.03);
+        const x = -W*0.015 + i*W*0.004 + Math.sin(j*0.5+i)*W*0.008;
+        ctx.lineTo(x, y);
+      }
+      const alpha = 0.7 - i*0.15;
+      ctx.strokeStyle = rgba(100, 60, 35, alpha); ctx.lineWidth = W*0.012 - i*2; ctx.stroke();
+    }
+    ctx.restore();
+    // Cup below
+    const cx = W*0.5, cy = H*0.75, cw = W*0.22, ch = H*0.18;
+    ctx.beginPath(); ctx.moveTo(cx-cw, cy-ch); ctx.lineTo(cx-cw*0.9, cy); ctx.lineTo(cx+cw*0.9, cy); ctx.lineTo(cx+cw, cy-ch); ctx.closePath();
+    const cg = ctx.createLinearGradient(cx-cw, 0, cx+cw, 0);
+    cg.addColorStop(0, rgba(...C.cream, 0.85)); cg.addColorStop(0.5, rgba(...C.parchment, 0.9)); cg.addColorStop(1, rgba(...C.fog, 0.7));
+    ctx.fillStyle = cg; ctx.fill();
+    // Coffee inside
+    ctx.beginPath(); ctx.ellipse(cx, cy-ch+1, cw*0.88, ch*0.14, 0, 0, Math.PI*2);
+    ctx.fillStyle = rgba(...C.espresso, 0.95); ctx.fill();
+    // Crema
+    ctx.beginPath(); ctx.ellipse(cx, cy-ch+1, cw*0.88, ch*0.14, 0, 0, Math.PI*2);
+    ctx.strokeStyle = rgba(150, 95, 50, 0.6); ctx.lineWidth = 3; ctx.stroke();
+  },
+
+  // 4 — Matcha preparation
+  (ctx, W, H) => {
+    ctx.fillStyle = rgba(32, 48, 22, 1); ctx.fillRect(0,0,W,H);
+    const glow = ctx.createRadialGradient(W*0.4, H*0.5, 0, W*0.4, H*0.5, W*0.7);
+    glow.addColorStop(0, rgba(...C.matcha, 0.2)); glow.addColorStop(1,'transparent');
+    ctx.fillStyle = glow; ctx.fillRect(0,0,W,H);
+    // Bamboo mat texture
+    for (let i = 0; i < 12; i++) {
+      ctx.beginPath(); ctx.moveTo(0, H*i/12); ctx.lineTo(W, H*i/12);
+      ctx.strokeStyle = rgba(45, 70, 30, 0.4); ctx.lineWidth = 1; ctx.stroke();
+    }
+    for (let i = 0; i < 20; i++) {
+      ctx.beginPath(); ctx.moveTo(W*i/20, 0); ctx.lineTo(W*i/20, H);
+      ctx.strokeStyle = rgba(45, 70, 30, 0.2); ctx.lineWidth = 0.5; ctx.stroke();
+    }
+    // Matcha bowl
+    const bx = W*0.5, by = H*0.62, br = Math.min(W,H)*0.3;
+    ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI*2);
+    ctx.fillStyle = rgba(220, 210, 190, 0.85); ctx.fill();
+    ctx.beginPath(); ctx.arc(bx, by, br*0.88, 0, Math.PI*2);
+    const mg = ctx.createRadialGradient(bx, by, 0, bx, by, br*0.88);
+    mg.addColorStop(0, rgba(150, 180, 90, 0.95));
+    mg.addColorStop(0.5, rgba(...C.matcha, 1));
+    mg.addColorStop(1, rgba(...C.matchaDark, 1));
+    ctx.fillStyle = mg; ctx.fill();
+    // Foam bubbles
+    for (let i = 0; i < 15; i++) {
+      const a = Math.random()*Math.PI*2, r = Math.random()*br*0.6;
+      ctx.beginPath(); ctx.arc(bx + Math.cos(a)*r, by + Math.sin(a)*r*0.5, 2+Math.random()*5, 0, Math.PI*2);
+      ctx.fillStyle = rgba(200, 230, 150, 0.3+Math.random()*0.3); ctx.fill();
+    }
+    // Matcha powder spoon
+    ctx.save(); ctx.translate(W*0.72, H*0.35); ctx.rotate(-0.6);
+    ctx.beginPath(); ctx.ellipse(0, 0, 18, 10, 0, 0, Math.PI*2);
+    ctx.fillStyle = rgba(220, 210, 185, 0.8); ctx.fill();
+    // Powder on spoon
+    ctx.beginPath(); ctx.ellipse(0, 0, 14, 7, 0, 0, Math.PI*2);
+    ctx.fillStyle = rgba(...C.matcha, 0.8); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(55, 15);
+    ctx.strokeStyle = rgba(180, 165, 140, 0.8); ctx.lineWidth = 4; ctx.lineCap='round'; ctx.stroke();
+    ctx.restore();
+  },
+
+  // 5 — Coffee beans overhead
+  (ctx, W, H) => {
+    ctx.fillStyle = rgba(...C.espresso, 1); ctx.fillRect(0,0,W,H);
+    const linen = ctx.createLinearGradient(0,0,W,H);
+    linen.addColorStop(0, rgba(...C.parchment, 0.08)); linen.addColorStop(1,'transparent');
+    ctx.fillStyle = linen; ctx.fillRect(0,0,W,H);
+    // Scattered beans
+    for (let i = 0; i < 40; i++) {
+      const bx = (i * W * 0.618033) % W;
+      const by = (i * H * 0.381966 + (i%3)*H*0.33) % H;
+      const br = 6 + (i%4)*4;
+      const ba = (i * 0.618033) * Math.PI;
+      ctx.save();
+      ctx.translate(bx, by); ctx.rotate(ba);
+      ctx.beginPath(); ctx.ellipse(0, 0, br, br*0.62, 0, 0, Math.PI*2);
+      const dark = i % 5 === 0;
+      ctx.fillStyle = dark ? rgba(...C.coffee, 0.9) : rgba(...C.caramel, 0.85);
+      ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-br*0.6, 0); ctx.quadraticCurveTo(0, -br*0.15, br*0.6, 0);
+      ctx.strokeStyle = rgba(...C.espresso, 0.5); ctx.lineWidth = br*0.1; ctx.stroke();
+      ctx.restore();
+    }
+    // Vignette
+    const v = ctx.createRadialGradient(W*0.5, H*0.5, H*0.2, W*0.5, H*0.5, Math.max(W,H)*0.7);
+    v.addColorStop(0,'transparent'); v.addColorStop(1,rgba(...C.darkRoast, 0.6));
+    ctx.fillStyle = v; ctx.fillRect(0,0,W,H);
+  },
+
+  // 6 — Pepperoni pastry
+  (ctx, W, H) => {
+    ctx.fillStyle = rgba(50, 32, 20, 1); ctx.fillRect(0,0,W,H);
+    const warm = ctx.createRadialGradient(W*0.5, H*0.4, 0, W*0.5, H*0.4, W*0.65);
+    warm.addColorStop(0, rgba(...C.caramel, 0.15)); warm.addColorStop(1,'transparent');
+    ctx.fillStyle = warm; ctx.fillRect(0,0,W,H);
+    // Board / plate
+    ctx.beginPath(); ctx.ellipse(W*0.5, H*0.65, W*0.42, H*0.18, 0, 0, Math.PI*2);
+    ctx.fillStyle = rgba(240, 230, 210, 0.3); ctx.fill();
+    // Pastry body
+    const px = W*0.5, py = H*0.52, pw = W*0.42, ph = H*0.28;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(px - pw*0.5, py - ph*0.1);
+    ctx.quadraticCurveTo(px - pw*0.5, py - ph*0.5, px - pw*0.1, py - ph*0.5);
+    ctx.lineTo(px + pw*0.1, py - ph*0.5);
+    ctx.quadraticCurveTo(px + pw*0.5, py - ph*0.5, px + pw*0.5, py - ph*0.1);
+    ctx.quadraticCurveTo(px + pw*0.5, py + ph*0.5, px, py + ph*0.5);
+    ctx.quadraticCurveTo(px - pw*0.5, py + ph*0.5, px - pw*0.5, py - ph*0.1);
+    ctx.closePath();
+    const pg = ctx.createLinearGradient(0, py - ph*0.5, 0, py + ph*0.5);
+    pg.addColorStop(0, rgba(220, 170, 90, 0.95));
+    pg.addColorStop(0.3, rgba(195, 145, 70, 0.95));
+    pg.addColorStop(0.7, rgba(160, 110, 50, 0.9));
+    pg.addColorStop(1, rgba(130, 85, 35, 0.85));
+    ctx.fillStyle = pg; ctx.fill();
+    // Flaky layers
+    for (let i = 0; i < 8; i++) {
+      ctx.beginPath();
+      ctx.moveTo(px - pw*0.4, py - ph*0.4 + i*(ph*0.1));
+      ctx.lineTo(px + pw*0.4, py - ph*0.38 + i*(ph*0.1));
+      ctx.strokeStyle = rgba(240, 190, 100, 0.25); ctx.lineWidth = 1; ctx.stroke();
+    }
+    // Pepperoni circles visible
+    [[px-pw*0.15, py-ph*0.15],[px+pw*0.1, py-ph*0.1],[px-pw*0.05, py+ph*0.1]].forEach(([rx,ry]) => {
+      ctx.beginPath(); ctx.arc(rx, ry, W*0.04, 0, Math.PI*2);
+      ctx.fillStyle = rgba(165, 45, 35, 0.9); ctx.fill();
+      ctx.beginPath(); ctx.arc(rx, ry, W*0.025, 0, Math.PI*2);
+      ctx.fillStyle = rgba(130, 35, 28, 0.6); ctx.fill();
+    });
+    ctx.restore();
+  },
+
+  // 7 — Café interior vibe
+  (ctx, W, H) => {
+    ctx.fillStyle = rgba(42, 28, 18, 1); ctx.fillRect(0,0,W,H);
+    // Warm window light
+    const win = ctx.createRadialGradient(W*0.7, H*0.2, 0, W*0.7, H*0.2, H*0.8);
+    win.addColorStop(0, rgba(...C.parchment, 0.25)); win.addColorStop(0.4, rgba(...C.caramel, 0.1)); win.addColorStop(1,'transparent');
+    ctx.fillStyle = win; ctx.fillRect(0,0,W,H);
+    // Window frame
+    ctx.strokeStyle = rgba(...C.parchment, 0.15); ctx.lineWidth = 3;
+    const wx = W*0.6, wy = 0, ww = W*0.35, wh = H*0.5;
+    ctx.strokeRect(wx, wy, ww, wh);
+    ctx.beginPath(); ctx.moveTo(wx + ww*0.5, wy); ctx.lineTo(wx + ww*0.5, wy+wh); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(wx, wy + wh*0.5); ctx.lineTo(wx+ww, wy + wh*0.5); ctx.stroke();
+    // Plant silhouette
+    ctx.save(); ctx.translate(W*0.15, H*0.5);
+    for (let i = 0; i < 9; i++) {
+      const a = -Math.PI*0.5 + (i-4)*0.35;
+      const r = 30 + Math.abs(i-4)*5;
+      ctx.beginPath(); ctx.ellipse(Math.cos(a)*15, -Math.abs(Math.cos(a*0.5))*80 - r*0.5, r*0.3, r, a, 0, Math.PI*2);
+      ctx.fillStyle = rgba(...C.leafGreen, 0.5 - Math.abs(i-4)*0.04); ctx.fill();
+    }
+    ctx.restore();
+    // Table
+    ctx.fillStyle = rgba(60, 40, 25, 0.95);
+    ctx.fillRect(W*0.1, H*0.75, W*0.5, H*0.08);
+    ctx.fillStyle = rgba(...C.caramel, 0.3); ctx.fillRect(W*0.1, H*0.75, W*0.5, 3);
+    // Warm vignette
+    const vig = ctx.createRadialGradient(W*0.5, H*0.5, H*0.1, W*0.5, H*0.5, Math.max(W,H)*0.7);
+    vig.addColorStop(0.3, 'transparent'); vig.addColorStop(1, rgba(...C.espresso, 0.65));
+    ctx.fillStyle = vig; ctx.fillRect(0,0,W,H);
+  },
+];
+
+function setupGalleryCanvas(id, idx) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return;
+  function draw() {
+    const W = canvas.width = canvas.offsetWidth;
+    const H = canvas.height = canvas.offsetHeight;
+    if (W < 2 || H < 2) return;
+    const ctx = canvas.getContext('2d');
+    galleryScenes[idx % galleryScenes.length](ctx, W, H);
+  }
+  draw();
+  const ro = new ResizeObserver(draw); ro.observe(canvas);
+}
+
+for (let i = 0; i < 8; i++) setupGalleryCanvas('gal' + i, i);
+
+/* ═══════════════════════════════════════════════════════
+   MAP CANVAS
+══════════════════════════════════════════════════════════ */
+(function() {
+  const canvas = document.getElementById('mapCanvas');
+  if (!canvas) return;
+  function draw() {
+    const W = canvas.width = canvas.offsetWidth;
+    const H = canvas.height = canvas.offsetHeight;
+    if (W<2||H<2) return;
+    const ctx = canvas.getContext('2d');
+
+    // Map background — warm toned
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, rgba(240, 232, 218, 1));
+    bg.addColorStop(1, rgba(230, 220, 205, 1));
+    ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+
+    // Streets grid
+    const streets = [
+      { x1:0, y1:H*0.45, x2:W, y2:H*0.45, w: 8, label:'Ortigas Ave Ext', ly: H*0.4 },
+      { x1:W*0.35, y1:0, x2:W*0.35, y2:H, w: 5 },
+      { x1:W*0.6, y1:0, x2:W*0.6, y2:H, w: 5 },
+      { x1:0, y1:H*0.25, x2:W, y2:H*0.25, w:3 },
+      { x1:0, y1:H*0.65, x2:W, y2:H*0.65, w:3 },
+      { x1:W*0.15, y1:0, x2:W*0.15, y2:H, w:3 },
+      { x1:W*0.75, y1:0, x2:W*0.75, y2:H, w:3 },
+    ];
+
+    // Blocks
+    const blocks = [[0,0,W*0.35,H*0.45],[W*0.35,0,W*0.25,H*0.45],[W*0.6,0,W*0.4,H*0.45],[0,H*0.45,W*0.35,H*0.55],[W*0.6,H*0.45,W*0.4,H*0.55]];
+    blocks.forEach(([bx,by,bw,bh]) => {
+      ctx.fillStyle = rgba(225, 215, 198, 0.8);
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = rgba(205, 193, 175, 0.5); ctx.lineWidth = 1;
+      ctx.strokeRect(bx, by, bw, bh);
+      // Building footprints
+      for (let i = 0; i < 4; i++) {
+        const fx = bx + bw*0.1 + (i%2)*bw*0.45, fy = by + bh*0.15 + Math.floor(i/2)*bh*0.45;
+        ctx.fillStyle = rgba(200, 188, 168, 0.7);
+        ctx.fillRect(fx, fy, bw*0.3, bh*0.3);
+      }
+    });
+
+    streets.forEach(s => {
+      ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2);
+      ctx.strokeStyle = rgba(248, 243, 235, 1); ctx.lineWidth = s.w; ctx.stroke();
+      ctx.strokeStyle = rgba(220, 210, 195, 0.3); ctx.lineWidth = s.w - 2; ctx.stroke();
+    });
+
+    // Label Ortigas
+    ctx.font = `bold ${Math.max(9, W*0.025)}px 'DM Mono', monospace`;
+    ctx.fillStyle = rgba(...C.muted || C.smoke, 0.8);
+    ctx.textAlign = 'center';
+    ctx.fillText('ORTIGAS AVE EXT', W*0.5, H*0.38);
+
+    // Location pin
+    const pinX = W*0.47, pinY = H*0.45;
+    // Pulse rings
+    [0.9, 0.7, 0.5].forEach((scale, i) => {
+      ctx.beginPath(); ctx.arc(pinX, pinY, 28*scale, 0, Math.PI*2);
+      ctx.fillStyle = rgba(...C.caramel, 0.08 + i*0.04); ctx.fill();
+    });
+    // Pin body
+    ctx.beginPath();
+    ctx.arc(pinX, pinY - 16, 14, 0, Math.PI*2);
+    ctx.fillStyle = rgba(...C.caramel, 1); ctx.fill();
+    ctx.strokeStyle = rgba(...C.espresso, 0.5); ctx.lineWidth = 2; ctx.stroke();
+    // Pin point
+    ctx.beginPath(); ctx.moveTo(pinX - 10, pinY - 10); ctx.lineTo(pinX, pinY + 2); ctx.lineTo(pinX + 10, pinY - 10);
+    ctx.fillStyle = rgba(...C.caramel, 1); ctx.fill();
+    // Coffee cup icon inside pin
+    ctx.font = `${Math.max(10, W*0.028)}px serif`;
+    ctx.fillStyle = rgba(...C.espresso, 0.9);
+    ctx.textAlign = 'center';
+    ctx.fillText('☕', pinX, pinY - 11);
+    // Label
+    ctx.font = `bold ${Math.max(10, W*0.028)}px 'DM Mono', monospace`;
+    ctx.fillStyle = rgba(...C.espresso, 1);
+    ctx.textAlign = 'center';
+    const labelBg = { x: pinX - 55, y: pinY + 8, w: 110, h: 28 };
+    ctx.fillStyle = rgba(...C.parchment, 0.95);
+    ctx.fillRect(labelBg.x, labelBg.y, labelBg.w, labelBg.h);
+    ctx.strokeStyle = rgba(...C.caramel, 0.5); ctx.lineWidth = 1;
+    ctx.strokeRect(labelBg.x, labelBg.y, labelBg.w, labelBg.h);
+    ctx.fillStyle = rgba(...C.espresso, 1);
+    ctx.font = `bold ${Math.max(9, W*0.022)}px 'DM Mono', monospace`;
+    ctx.fillText('CRE8 CAFE', pinX, pinY + 27);
+    // Compass
+    const cx2 = W*0.88, cy2 = H*0.12, cr = W*0.04;
+    ctx.beginPath(); ctx.arc(cx2, cy2, cr, 0, Math.PI*2);
+    ctx.fillStyle = rgba(...C.parchment, 0.9);
+    ctx.strokeStyle = rgba(...C.fog, 0.5); ctx.lineWidth = 1;
+    ctx.fill(); ctx.stroke();
+    ['N','E','S','W'].forEach((d, i) => {
+      const a = i * Math.PI/2 - Math.PI/2;
+      ctx.font = `bold ${Math.max(7, W*0.016)}px 'DM Mono', monospace`;
+      ctx.fillStyle = d === 'N' ? rgba(...C.caramel, 1) : rgba(...C.muted || [130,120,110], 0.7);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(d, cx2 + Math.cos(a)*cr*0.65, cy2 + Math.sin(a)*cr*0.65);
+    });
+    ctx.textBaseline = 'alphabetic';
+  }
+  draw();
+  const ro = new ResizeObserver(draw); ro.observe(canvas);
+})();
+
+/* ═══════════════════════════════════════════════════════
+   SCROLL ANIMATIONS — Intersection Observer
+══════════════════════════════════════════════════════════ */
+(function() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+    observer.observe(el);
+  });
+})();
+
+/* ═══════════════════════════════════════════════════════
+   NAV — scroll behavior
+══════════════════════════════════════════════════════════ */
+(function() {
+  const nav = document.getElementById('nav');
+  let lastY = 0;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > 60) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+    lastY = y;
+  }, { passive: true });
+})();
+
+/* ═══════════════════════════════════════════════════════
+   MOBILE MENU
+══════════════════════════════════════════════════════════ */
+(function() {
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobileMenu');
+  const links = menu.querySelectorAll('a');
+
+  function toggle(open) {
+    btn.classList.toggle('open', open);
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  btn.addEventListener('click', () => toggle(!menu.classList.contains('open')));
+  links.forEach(link => link.addEventListener('click', () => toggle(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+})();
+
+/* ═══════════════════════════════════════════════════════
+   PARALLAX — subtle, performance-conscious
+══════════════════════════════════════════════════════════ */
+(function() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const heroCanvas = document.getElementById('heroCanvas');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (heroCanvas && y < window.innerHeight * 1.5) {
+          heroCanvas.style.transform = `translateY(${y * 0.3}px)`;
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+})();
+</script>
+
+</body></html>
